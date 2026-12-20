@@ -1,28 +1,289 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kitchen Board - demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.hero{text-align:center;padding:60px 40px;max-width:650px}
-.badge{display:inline-block;padding:6px 18px;border-radius:20px;font-size:0.8em;font-weight:600;background:#fb718522;color:#fb7185;border:1px solid #fb718544;margin-bottom:28px}
-h1{font-size:2.4em;font-weight:700;color:#fff;margin-bottom:16px}
-p{color:#9a9a9a;font-size:1.1em;line-height:1.7;margin-bottom:40px}
-.status{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:12px;background:#1a1a1a;border:1px solid #2e2e2e;font-size:0.9em;color:#6b6b6b}
-.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيتشن بورد — شاشة المطبخ للطلبات</title>
+<meta name="description" content="كيتشن بورد: شاشة مطبخ (KDS) بتعرض الطلبات على الشيف، وبتتابع وقت التحضير والتأخير لحظة بلحظة.">
+<meta name="theme-color" content="#121213">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar:wght@400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+
 </head>
-<body>
-<div class="hero">
-<div class="badge">مطاعم</div>
-<h1>Kitchen Board</h1>
-<p>لوحة تحكم مطبخ</p>
-<div class="status"><span class="dot"></span> Coming Soon</div>
-</div>
-</body>
+<body><div class="app">
+  <aside class="side" id="side">
+    <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2.5 2.5 0 0 0 5 0V3M8.5 12v9"/><path d="M16 3c2 2 2 5 0 7v11"/></svg></span><span>كيتشن بورد<small>Kitchen Board</small></span></a>
+    <a class="side-link" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>الطلبات</span></a><a class="side-link" href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3s1-1 1-2.5S12 3 12 3Z"/></svg><span>المحطات</span></a><a class="side-link" href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2.5 2.5 0 0 0 5 0V3M8.5 12v9"/><path d="M16 3c2 2 2 5 0 7v11"/></svg><span>القائمة</span></a><a class="side-link" href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg><span>الأصناف الناقصة</span></a><a class="side-link" href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>التقارير</span></a><a class="side-link" href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg><span>الإعدادات</span></a>
+    <div class="side-foot">مطعم طبق — المعادي<br>٣ محطات — ٥ شيفات</div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <button class="side-toggle btn btn-ghost" style="min-height:38px;padding:.4em .8em" aria-label="القائمة">☰</button>
+      <h1>طلبات المطبخ</h1>
+      <div class="grow">
+        <span class="badge badge--neutral">خدمة العشاء — ٨:١٥ م</span>
+        <span class="tag tag--ok"><i></i>الخدمة شغالة</span>
+        <a class="btn btn-ghost" href="#" style="min-height:38px;padding:.45em .9em;font-size:.85rem">طلب يدوي</a>
+      </div>
+    </div>
+    <div class="app-body">
+      <div class="kpis"><div class="kpi kpi--hero"><div class="kpi-lbl"><span>طلبات مفتوحة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2.5 2.5 0 0 0 5 0V3M8.5 12v9"/><path d="M16 3c2 2 2 5 0 7v11"/></svg></div><b>27</b><span class="kpi-sub">٩ متأخرة</span><svg class="spark" viewBox="0 0 100 26" style="height:26px;margin-block-start:8px" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" points="0 13.0 14 10.8 28 11.2 42 8.6 57 9.5 71 6.8 85 7.7 100 5.5" opacity=".75"/></svg></div><div class="kpi"><div class="kpi-lbl"><span>متوسط التحضير</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><b>11.4 د</b><span class="kpi-sub">المستهدف ١٢ د</span><svg class="spark" viewBox="0 0 100 26" style="height:26px;margin-block-start:8px" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" points="0 10.8 14 11.7 28 11.2 42 12.6 57 13.0 71 13.4 85 13.9 100 14.3" opacity=".75"/></svg></div><div class="kpi"><div class="kpi-lbl"><span>طلبات اتأخرت</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15V10a6 6 0 1 0-12 0v5l-2 3h16l-2-3Z"/><path d="M10 21h4"/></svg></div><b>4</b><span class="kpi-sub">أكتر من ١٨ د</span><svg class="spark" viewBox="0 0 100 26" style="height:26px;margin-block-start:8px" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" points="0 19.6 14 17.4 28 18.3 42 16.5 57 17.4 71 18.7 85 19.6 100 20.5" opacity=".75"/></svg></div><div class="kpi"><div class="kpi-lbl"><span>أوردرات الساعة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><b>38</b><span class="kpi-sub">ذروة ٩:٣٠</span><svg class="spark" viewBox="0 0 100 26" style="height:26px;margin-block-start:8px" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" points="0 17.4 14 15.2 28 13.0 42 9.5 57 6.4 71 4.2 85 5.5 100 8.6" opacity=".75"/></svg></div></div>
+      <div class="app-cols">
+        <section class="panel">
+          <div class="panel-head">
+            <div><h2>الطلبات بالساعة</h2><p class="small">خدمة العشاء النهاردة</p></div>
+            <div class="legend"><span><i style="background:#F5B33C"></i>طلبات</span><span><i style="background:#9A9A93"></i>متوسط التحضير</span></div>
+          </div>
+          <svg class="spark" viewBox="0 0 680 210" role="img" aria-label="مخطط الأداء"><line x1="0" y1="56.5" x2="680" y2="56.5" stroke="var(--line)" stroke-width="1"/><line x1="0" y1="105.0" x2="680" y2="105.0" stroke="var(--line)" stroke-width="1"/><line x1="0" y1="153.5" x2="680" y2="153.5" stroke="var(--line)" stroke-width="1"/><defs><linearGradient id="grad0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F5B33C" stop-opacity=".22"/><stop offset="100%" stop-color="#F5B33C" stop-opacity="0"/></linearGradient></defs><path d="M8.0 163.2 L81.8 136.0 L155.6 108.9 L229.3 81.7 L303.1 50.7 L376.9 27.4 L450.7 42.9 L524.4 74.0 L598.2 105.0 L672.0 128.3 L672.0 210.0 L8.0 210.0 Z" fill="url(#grad0)"/><path d="M8.0 163.2 L81.8 136.0 L155.6 108.9 L229.3 81.7 L303.1 50.7 L376.9 27.4 L450.7 42.9 L524.4 74.0 L598.2 105.0 L672.0 128.3" fill="none" stroke="#F5B33C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="672.0" cy="128.3" r="3.4" fill="#F5B33C"/><defs><linearGradient id="grad1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9A9A93" stop-opacity=".22"/><stop offset="100%" stop-color="#9A9A93" stop-opacity="0"/></linearGradient></defs><path d="M8.0 124.4 L81.8 120.5 L155.6 105.0 L229.3 93.4 L303.1 81.7 L376.9 89.5 L450.7 97.2 L524.4 105.0 L598.2 112.8 L672.0 120.5" fill="none" stroke="#9A9A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/><circle cx="672.0" cy="120.5" r="3.4" fill="#9A9A93"/></svg>
+          <div style="display:flex;justify-content:space-between;margin-block-start:8px" class="small">
+            <span>٦</span><span>٧</span><span>٨</span><span>٩</span><span>١٠</span><span>١١</span><span>١٢</span><span>١</span><span>٢</span><span>٣</span>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>حالة المحطات</h2><span class="small">الآن</span></div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-block-end:12px">
+      <span class="small" style="color:var(--ink-2)">المشويات</span>
+      <b class="num" style="font-size:.85rem">78</b>
+      <div class="progress" style="grid-column:1/-1"><i style="width:100%;background:var(--accent)"></i></div>
+    </div><div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-block-end:12px">
+      <span class="small" style="color:var(--ink-2)">المقبلات</span>
+      <b class="num" style="font-size:.85rem">54</b>
+      <div class="progress" style="grid-column:1/-1"><i style="width:69%;background:var(--accent)"></i></div>
+    </div><div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-block-end:12px">
+      <span class="small" style="color:var(--ink-2)">الحلويات</span>
+      <b class="num" style="font-size:.85rem">31</b>
+      <div class="progress" style="grid-column:1/-1"><i style="width:40%;background:var(--accent)"></i></div>
+    </div><div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-block-end:12px">
+      <span class="small" style="color:var(--ink-2)">المشروبات</span>
+      <b class="num" style="font-size:.85rem">42</b>
+      <div class="progress" style="grid-column:1/-1"><i style="width:54%;background:var(--accent)"></i></div>
+    </div>
+        </section>
+      </div>
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>الطلبات المفتوحة</h2><p class="small">مرتبة حسب وقت الدخول — الأقدم الأول</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-ghost" style="min-height:36px;padding:.4em .8em;font-size:.82rem">فلتر</button>
+            <button class="btn btn-primary" style="min-height:36px;padding:.4em .9em;font-size:.82rem">طلب يدوي</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>ترابيزة</th><th class="num">الأصناف</th><th>الشيف</th><th>المحطة</th><th>الحالة</th><th class="num">الوقت</th></tr></thead>
+          <tbody><tr>
+      <td><div class="row-main"><span class="tag"><i></i>T-12</span><b style="font-weight:600"></b></div></td>
+      <td class="num">٣ أصناف</td><td>حسن</td><td>مشويات</td>
+      <td><span class="tag tag--late"><i></i>متأخر ٢٢ د</span></td>
+      <td class="num"><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
+        <div class="progress" style="width:64px"><i style="width:90%"></i></div><span class="small">90%</span></div></td>
+    </tr><tr>
+      <td><div class="row-main"><span class="tag"><i></i>T-07</span><b style="font-weight:600"></b></div></td>
+      <td class="num">٢ أصناف</td><td>مصطفى</td><td>مقبلات</td>
+      <td><span class="tag tag--warn"><i></i>١٤ د</span></td>
+      <td class="num"><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
+        <div class="progress" style="width:64px"><i style="width:70%"></i></div><span class="small">70%</span></div></td>
+    </tr><tr>
+      <td><div class="row-main"><span class="tag"><i></i>T-15</span><b style="font-weight:600"></b></div></td>
+      <td class="num">٥ أصناف</td><td>حسن</td><td>مشويات</td>
+      <td><span class="tag tag--warn"><i></i>١١ د</span></td>
+      <td class="num"><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
+        <div class="progress" style="width:64px"><i style="width:55%"></i></div><span class="small">55%</span></div></td>
+    </tr><tr>
+      <td><div class="row-main"><span class="tag"><i></i>T-03</span><b style="font-weight:600"></b></div></td>
+      <td class="num">١ صنف</td><td>سارة</td><td>حلويات</td>
+      <td><span class="tag tag--ok"><i></i>٦ د</span></td>
+      <td class="num"><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
+        <div class="progress" style="width:64px"><i style="width:35%"></i></div><span class="small">35%</span></div></td>
+    </tr><tr>
+      <td><div class="row-main"><span class="tag"><i></i>T-09</span><b style="font-weight:600"></b></div></td>
+      <td class="num">٤ أصناف</td><td>مصطفى</td><td>مقبلات</td>
+      <td><span class="tag tag--ok"><i></i>٤ د</span></td>
+      <td class="num"><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
+        <div class="progress" style="width:64px"><i style="width:20%"></i></div><span class="small">20%</span></div></td>
+    </tr><tr>
+      <td><div class="row-main"><span class="tag"><i></i>DLV-88</span><b style="font-weight:600"></b></div></td>
+      <td class="num">٢ أصناف</td><td>سارة</td><td>توصيل</td>
+      <td><span class="tag tag--ok"><i></i>٢ د</span></td>
+      <td class="num"><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
+        <div class="progress" style="width:64px"><i style="width:10%"></i></div><span class="small">10%</span></div></td>
+    </tr></tbody>
+        </table></div>
+      </section>
+      <div class="app-cols">
+        <section class="panel">
+          <div class="panel-head"><h2>تنبيهات المطبخ</h2><a class="small" href="#">عرض الكل</a></div>
+          <ul style="margin:0"><li style="display:flex;gap:11px;padding-block:11px;border-bottom:1px solid var(--line)">
+      <span class="avatar" style="width:32px;height:32px;font-size:.75rem">ح</span>
+      <div><b style="font-size:.88rem;font-weight:600">حسن (مشويات)</b>
+      <p class="small" style="margin-block-start:2px">T-12 متأخر — ٣ أصناف مستنية</p></div>
+      <span class="small" style="margin-inline-start:auto;white-space:nowrap">من دقيقة</span></li><li style="display:flex;gap:11px;padding-block:11px;border-bottom:1px solid var(--line)">
+      <span class="avatar" style="width:32px;height:32px;font-size:.75rem">م</span>
+      <div><b style="font-size:.88rem;font-weight:600">مصطفى (مقبلات)</b>
+      <p class="small" style="margin-block-start:2px">خلص ٤ أطباق مقبلات</p></div>
+      <span class="small" style="margin-inline-start:auto;white-space:nowrap">من ٦ د</span></li><li style="display:flex;gap:11px;padding-block:11px;border-bottom:1px solid var(--line)">
+      <span class="avatar" style="width:32px;height:32px;font-size:.75rem">س</span>
+      <div><b style="font-size:.88rem;font-weight:600">سارة (حلويات)</b>
+      <p class="small" style="margin-block-start:2px">أم علي خلص من المخزون</p></div>
+      <span class="small" style="margin-inline-start:auto;white-space:nowrap">من ١٢ د</span></li><li style="display:flex;gap:11px;padding-block:11px;border-bottom:1px solid var(--line)">
+      <span class="avatar" style="width:32px;height:32px;font-size:.75rem">ن</span>
+      <div><b style="font-size:.88rem;font-weight:600">نظام</b>
+      <p class="small" style="margin-block-start:2px">طلب توصيل جديد DLV-88</p></div>
+      <span class="small" style="margin-inline-start:auto;white-space:nowrap">من ١٥ د</span></li></ul>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>أصناف بتتأخر</h2></div>
+          <p class="small" style="margin-block-end:14px">آخر ٧ أيام</p>
+          
+        </section>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><h2>أصناف بتتأخر</h2><span class="small">آخر ٧ أيام</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-block-end:12px">
+      <span class="small" style="color:var(--ink-2)">مشويات مشتركة</span>
+      <b class="num" style="font-size:.85rem">18</b>
+      <div class="progress" style="grid-column:1/-1"><i style="width:100%;background:var(--accent)"></i></div>
+    </div><div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-block-end:12px">
+      <span class="small" style="color:var(--ink-2)">أم علي</span>
+      <b class="num" style="font-size:.85rem">11</b>
+      <div class="progress" style="grid-column:1/-1"><i style="width:61%;background:var(--accent)"></i></div>
+    </div><div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-block-end:12px">
+      <span class="small" style="color:var(--ink-2)">طاجن</span>
+      <b class="num" style="font-size:.85rem">9</b>
+      <div class="progress" style="grid-column:1/-1"><i style="width:50%;background:var(--accent)"></i></div>
+    </div><div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-block-end:12px">
+      <span class="small" style="color:var(--ink-2)">مقبلات باردة</span>
+      <b class="num" style="font-size:.85rem">4</b>
+      <div class="progress" style="grid-column:1/-1"><i style="width:22%;background:var(--accent)"></i></div>
+    </div>
+      </section>
+    </div>
+  </div>
+</div><footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-block-end:14px">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2.5 2.5 0 0 0 5 0V3M8.5 12v9"/><path d="M16 3c2 2 2 5 0 7v11"/></svg></span><span>كيتشن بورد<small>Kitchen Board</small></span>
+        </a>
+        <p class="small" style="max-width:34ch">كيتشن بورد — شاشة مطبخ لعرض الطلبات ومتابعة وقت التحضير في المطاعم.</p>
+        <p class="small" style="margin-block-start:14px">0100 667 7223</p>
+        <p class="small">٥ شارع ٩، المعادي، القاهرة</p>
+      </div>
+      <div><h4>الخدمات</h4><ul><li><a href="#services">كل الخدمات</a></li><li><a href="#pricing">الأسعار</a></li></ul></div><div><h4>الشركة</h4><ul><li><a href="#about">عننا</a></li><li><a href="#contact">تواصل</a></li></ul></div><div><h4>الدعم</h4><ul><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="#faq">سياسة الخصوصية</a></li></ul></div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span data-year>2026</span> كيتشن بورد — جميع الحقوق محفوظة.</span>
+      <div class="socials"><a href="https://wa.me/" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5.6 0 1-.5 1-1l-1.5-.8-1 .8a5 5 0 0 1-2.3-2.3l.8-1L10.7 9c-.5 0-1 .4-1 1Z"/></svg></a><a href="https://instagram.com/" aria-label="إنستجرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg></a><a href="https://facebook.com/" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5A.5.5 0 0 1 14 8Z"/></svg></a></div>
+    </div>
+  </div>
+</footer><script>
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s)}
+  function qa(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))}
+
+  /* mobile drawer */
+  var burger=q('.burger'),drawer=q('.drawer'),scrim=q('.drawer-scrim'),closeBtn=q('.drawer-close');
+  function setDrawer(open){
+    if(!drawer)return;
+    drawer.setAttribute('data-open',open?'true':'false');
+    if(burger)burger.setAttribute('aria-expanded',open?'true':'false');
+    d.documentElement.style.overflow=open?'hidden':'';
+  }
+  if(burger)burger.addEventListener('click',function(){setDrawer(true)});
+  if(scrim)scrim.addEventListener('click',function(){setDrawer(false)});
+  if(closeBtn)closeBtn.addEventListener('click',function(){setDrawer(false)});
+  if(drawer)qa('a',drawer).forEach(function(a){a.addEventListener('click',function(){setDrawer(false)})});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false)});
+
+  /* app sidebar on mobile */
+  var sideBtn=q('.side-toggle'),side=q('.side');
+  if(sideBtn&&side){
+    sideBtn.addEventListener('click',function(){
+      var open=side.getAttribute('data-open')==='true';
+      side.setAttribute('data-open',open?'false':'true');
+    });
+    qa('.side-link',side).forEach(function(a){a.addEventListener('click',function(){
+      if(window.innerWidth<1024)side.setAttribute('data-open','false');
+    })});
+  }
+
+  /* reveal on scroll */
+  var items=qa('.reveal');
+  if('IntersectionObserver' in window && items.length){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('is-in');io.unobserve(en.target)}
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    items.forEach(function(el){io.observe(el)});
+  } else { items.forEach(function(el){el.classList.add('is-in')}) }
+
+  /* accordion */
+  qa('.acc-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.closest('.acc-item');
+      var open=item.getAttribute('data-open')==='true';
+      qa('.acc-item').forEach(function(i){i.setAttribute('data-open','false');
+        var b=q('.acc-btn',i); if(b)b.setAttribute('aria-expanded','false')});
+      if(!open){item.setAttribute('data-open','true');btn.setAttribute('aria-expanded','true')}
+    });
+  });
+
+  /* filter chips -> tiles */
+  qa('[data-filter-group]').forEach(function(group){
+    var chips=qa('.chip',group);
+    chips.forEach(function(chip){
+      chip.addEventListener('click',function(){
+        chips.forEach(function(c){c.setAttribute('aria-pressed','false')});
+        chip.setAttribute('aria-pressed','true');
+        var f=chip.getAttribute('data-filter');
+        qa('[data-cat]').forEach(function(el){
+          var show=(f==='all'||el.getAttribute('data-cat')===f);
+          el.style.display=show?'':'none';
+        });
+      });
+    });
+  });
+
+  /* live counter */
+  qa('[data-count]').forEach(function(el){
+    var target=parseFloat(el.getAttribute('data-count'));
+    var suffix=el.getAttribute('data-suffix')||'';
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){el.textContent=target.toLocaleString('en-US')+suffix;return}
+    var start=null,dur=1100;
+    function step(ts){
+      if(!start)start=ts;
+      var p=Math.min((ts-start)/dur,1);
+      var eased=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*eased).toLocaleString('en-US')+suffix;
+      if(p<1)requestAnimationFrame(step);
+    }
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){requestAnimationFrame(step);io2.disconnect()}})
+    },{threshold:.4});
+    io2.observe(el);
+  });
+
+  /* order button feedback */
+  qa('[data-add]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var n=q('[data-cart-count]');
+      if(n){n.textContent=String(parseInt(n.textContent||'0',10)+1)}
+      var old=btn.textContent;btn.textContent='اتضاف ✓';btn.disabled=true;
+      setTimeout(function(){btn.textContent=old;btn.disabled=false},1400);
+    });
+  });
+
+  /* safety: never leave content hidden */
+  setTimeout(function(){items.forEach(function(el){el.classList.add('is-in')})},1400);
+
+  /* year */
+  qa('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear()});
+})();
+</script></body>
 </html>
