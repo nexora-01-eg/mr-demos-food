@@ -2,111 +2,64 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ديموهات المطاعم والكافيهات — 4 ديمو</title>
-<meta name="description" content="ديموهات المطاعم والكافيهات — 4 ديمو موقع كامل، كل واحد بهوية بصرية ومحتوى خاص بمجاله.">
-<meta name="theme-color" content="#0B0C0E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ديموهات مطاعم | 4 موقع جاهز للعرض</title>
+<meta name="description" content="مطاعم وكافيهات ومنيو وتوصيل. 4 موقع كامل عربي RTL — كل فولدر موقع مستقل بلينك شغال.">
+<meta name="theme-color" content="#0c0c0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:#0B0C0E;color:#F2F2EF;font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;
-  line-height:1.6;-webkit-font-smoothing:antialiased}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0c0c0e;--surface:#141417;--line:#26262b;--cream:#f4efe4;--dim:#a49f94;--gold:#c8a86a;--gold-soft:#1f1a12}
+body{background:var(--bg);color:var(--cream);font-family:'Cairo',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.wrap{max-width:1180px;margin-inline:auto;padding:0 clamp(16px,4vw,32px)}
-header.top{padding-block:clamp(28px,5vw,56px) clamp(18px,3vw,28px);border-bottom:1px solid rgba(242,242,239,.12)}
-.kicker{font-size:12px;letter-spacing:.1em;color:#8B8F96}
-h1{font-size:clamp(1.5rem,1.1rem+1.8vw,2.3rem);line-height:1.2;margin:10px 0 8px;font-weight:700}
-.sub{color:#A9ADB4;font-size:.95rem;max-width:60ch;margin:0}
-.count{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:.85rem;color:#A9ADB4}
-.count b{color:#F2F2EF;font-variant-numeric:tabular-nums}
-.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
-input[type=search]{font:inherit;font-size:.92rem;padding:11px 14px;border-radius:10px;
-  border:1px solid rgba(242,242,239,.18);background:#14161A;color:#F2F2EF;min-width:min(320px,100%);min-height:44px}
-input[type=search]:focus{outline:2px solid #7FE3C4;outline-offset:2px}
-.hint{font-size:.8rem;color:#7F848C}
-main{padding-block:clamp(22px,4vw,40px) 60px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
-.card{background:#14161A;border:1px solid rgba(242,242,239,.1);border-radius:14px;overflow:hidden;
-  display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease}
-.card:hover{transform:translateY(-3px);border-color:rgba(127,227,196,.5)}
-.thumb{aspect-ratio:16/10;overflow:hidden;background:#1B1E23}
-.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-.card:hover .thumb img{transform:scale(1.03)}
-.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.body h2{font-size:1rem;margin:0;font-weight:600}
-.body p{margin:0;font-size:.84rem;color:#A9ADB4;line-height:1.65}
-.meta{margin-top:auto;padding-top:10px;font-size:.76rem;color:#7F848C;display:flex;justify-content:space-between;gap:10px}
-.empty{padding:40px 0;color:#A9ADB4;display:none}
-footer{border-top:1px solid rgba(242,242,239,.12);padding-block:22px;font-size:.8rem;color:#7F848C}
-@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.wrap{width:min(1200px,calc(100% - 2.4rem));margin-inline:auto}
+header{padding-block:clamp(2.6rem,6vw,4.6rem) 2rem;border-block-end:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.7rem;font-family:'Alexandria',sans-serif;font-weight:700;font-size:1.05rem}
+.brand .mark{width:36px;height:36px;border-radius:10px;background:var(--gold);color:#151009;display:grid;place-items:center;font-size:1rem}
+h1{font-family:'Alexandria',sans-serif;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.3;margin-block-start:1.6rem;max-width:24ch}
+.sub{color:var(--dim);margin-block-start:1rem;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-block-start:1.6rem;font-size:.86rem;color:var(--dim)}
+.meta b{color:var(--cream)}
+.tools{display:flex;flex-wrap:wrap;gap:.7rem;margin-block-start:1.8rem;align-items:center}
+input[type=search]{background:var(--surface);border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:.75rem 1rem;font:inherit;font-size:.92rem;min-width:min(320px,100%)}
+input[type=search]:focus{outline:none;border-color:var(--gold)}
+.pill{font-size:.8rem;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:.35rem .8rem}
+h2.grp{font-family:'Alexandria',sans-serif;font-size:1.15rem;margin-block:2.4rem .2rem;display:flex;align-items:center;gap:.7rem}
+h2.grp span{font-family:'Cairo',sans-serif;font-size:.78rem;color:var(--dim);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-block-start:1.1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;transition:border-color .18s ease,transform .18s ease}
+.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.card .num{font-family:'Alexandria',sans-serif;font-size:.72rem;color:var(--gold);letter-spacing:0}
+.card .nm{font-family:'Alexandria',sans-serif;font-size:1rem;line-height:1.45}
+.card .ds{font-size:.85rem;color:var(--dim);flex:1}
+.card .go{font-size:.82rem;color:var(--gold);margin-block-start:.5rem}
+.empty{display:none;color:var(--dim);padding-block:2rem;font-size:.9rem}
+footer{border-block-start:1px solid var(--line);margin-block-start:3rem;padding-block:1.8rem;font-size:.82rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}h1{font-size:1.7rem}.wrap{width:calc(100% - 1.6rem)}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="kicker">NEXORA · DEMOS</div>
-  <h1>ديموهات المطاعم والكافيهات</h1>
-  <p class="sub">مواقع كاملة لمطاعم ومخابز وكافيهات وشاشات مطبخ</p>
-  <div class="count"><span>عدد الديموهات:</span><b>4</b><span>— كل واحد موقع كامل، عربي RTL، وبيشتغل على الموبايل.</span></div>
-  <div class="tools">
-    <input type="search" placeholder="دوّر باسم المشروع أو المجال" aria-label="بحث في الديموهات" data-search>
-    <span class="hint">ظاهر: <b data-shown>4</b> من 4</span>
-  </div>
+<header><div class="wrap">
+<div class="brand"><span class="mark">F</span><span>ديموهات مطاعم</span></div>
+<h1>4 موقع كامل… كل واحد بلينكه</h1>
+<p class="sub">مطاعم وكافيهات ومنيو وتوصيل. اضغط على أي كارت وهيفتح الموقع الحقيقي على GitHub Pages.</p>
+<div class="meta"><span><b>4</b> موقع</span><span>عربي RTL</span><span>موبايل + ديسكتوب</span><span>Nexora</span></div>
+<div class="tools"><input id="q" type="search" placeholder="ابحث باسم الديمو أو المجال"><span class="pill">العدد الإجمالي: 4</span></div>
 </div></header>
-<main><div class="wrap">
-  <div class="grid">
-    <a class="card" href="MR44%20-%20Kitchen%20Board/">
-      <div class="thumb"><img src="MR44%20-%20Kitchen%20Board/assets/hero.webp" alt="كيتشن بورد" loading="lazy" width="640" height="400"></div>
-      <div class="body">
-        <h2>كيتشن بورد</h2>
-        <p>شاشة المطبخ للطلبات</p>
-        <div class="meta"><span>MR44</span><span>افتح الديمو ↗</span></div>
-      </div>
-    </a>
-    <a class="card" href="MR59%20-%20Menu%20Pizza%20Slice/">
-      <div class="thumb"><img src="MR59%20-%20Menu%20Pizza%20Slice/assets/hero.webp" alt="بيتزا سلايس" loading="lazy" width="640" height="400"></div>
-      <div class="body">
-        <h2>بيتزا سلايس</h2>
-        <p>بيتزا بالقطعة والطبق</p>
-        <div class="meta"><span>MR59</span><span>افتح الديمو ↗</span></div>
-      </div>
-    </a>
-    <a class="card" href="MR82%20-%20Qors%20Bakery%20App/">
-      <div class="thumb"><img src="MR82%20-%20Qors%20Bakery%20App/assets/hero.webp" alt="قرص" loading="lazy" width="640" height="400"></div>
-      <div class="body">
-        <h2>قرص</h2>
-        <p>مخبوزات طازة كل يوم</p>
-        <div class="meta"><span>MR82</span><span>افتح الديمو ↗</span></div>
-      </div>
-    </a>
-    <a class="card" href="MR97%20-%20Tabaq%20Restaurant%20App/">
-      <div class="thumb"><img src="MR97%20-%20Tabaq%20Restaurant%20App/assets/hero.webp" alt="طبق" loading="lazy" width="640" height="400"></div>
-      <div class="body">
-        <h2>طبق</h2>
-        <p>مطعم أكل بيتي مصري</p>
-        <div class="meta"><span>MR97</span><span>افتح الديمو ↗</span></div>
-      </div>
-    </a>
-  </div>
-  <p class="empty" data-empty>مفيش نتائج مطابقة.</p>
-</div></main>
-<footer><div class="wrap">ديموهات المطاعم والكافيهات — 4 ديمو · كل الصفحات على GitHub Pages من فرع main.</div></footer>
+<main class="wrap">
+<div class="grid"><a class="card" href="https://nexora-01-eg.github.io/mr-demos-food/MR44%20-%20Kitchen%20Board/" data-s="Kitchen Board كيتشن بورد: شاشة مطبخ (KDS) بتعرض الطلبات على الشيف، وبتتابع وقت التحضير والتأخير لحظة بلحظة."><span class="num">MR44</span><span class="nm">Kitchen Board</span><span class="ds">كيتشن بورد: شاشة مطبخ (KDS) بتعرض الطلبات على الشيف، وبتتابع وقت التحضير والتأخير لحظة بلحظة.</span><span class="go">افتح الموقع ←</span></a><a class="card" href="https://nexora-01-eg.github.io/mr-demos-food/MR59%20-%20Menu%20Pizza%20Slice/" data-s="Menu Pizza Slice بيتزا سلايس: بيتزا إيطالية عجينة مخمرة 48 ساعة، بالقطعة أو الطبق كامل، مع قائمة أسعار وتوصيل."><span class="num">MR59</span><span class="nm">Menu Pizza Slice</span><span class="ds">بيتزا سلايس: بيتزا إيطالية عجينة مخمرة 48 ساعة، بالقطعة أو الطبق كامل، مع قائمة أسعار وتوصيل.</span><span class="go">افتح الموقع ←</span></a><a class="card" href="https://nexora-01-eg.github.io/mr-demos-food/MR82%20-%20Qors%20Bakery%20App/" data-s="Qors Bakery App قرص: مخبوزات وخبز بلدي وكيك بيتعمل كل يوم، بتوصيل من 6 الصبح وطلب أونلاين."><span class="num">MR82</span><span class="nm">Qors Bakery App</span><span class="ds">قرص: مخبوزات وخبز بلدي وكيك بيتعمل كل يوم، بتوصيل من 6 الصبح وطلب أونلاين.</span><span class="go">افتح الموقع ←</span></a><a class="card" href="https://nexora-01-eg.github.io/mr-demos-food/MR97%20-%20Tabaq%20Restaurant%20App/" data-s="Tabaq Restaurant App طبق: أكل بيتي مصري"><span class="num">MR97</span><span class="nm">Tabaq Restaurant App</span><span class="ds">طبق: أكل بيتي مصري</span><span class="go">افتح الموقع ←</span></a></div>
+<p class="empty" id="empty">مفيش نتائج بالاسم ده.</p>
+</main>
+<footer class="wrap"><span>© 2026 ديموهات مطاعم — كل الحقوق محفوظة.</span><span>صفحة عرض توضيحية — تصميم Nexora</span></footer>
 <script>
-document.querySelectorAll('[data-search]').forEach(function(inp){
-  var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
-  inp.addEventListener('input',function(){
-    var q=inp.value.trim().toLowerCase(), shown=0;
-    cards.forEach(function(c){
-      var hit=!q||c.textContent.toLowerCase().indexOf(q)>-1;
-      c.style.display=hit?'':'none'; if(hit)shown++;
-    });
-    document.querySelector('[data-empty]').style.display=shown?'none':'block';
-    document.querySelector('[data-shown]').textContent=shown;
-  });
-});
+(function(){var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),empty=document.getElementById('empty');
+q.addEventListener('input',function(){var v=q.value.trim();var shown=0;
+cards.forEach(function(c){var hit=!v||c.dataset.s.indexOf(v)>-1;c.style.display=hit?'':'none';if(hit)shown++;});
+document.querySelectorAll('h2.grp').forEach(function(h){var g=h.nextElementSibling,any=[].slice.call(g.children).some(function(c){return c.style.display!=='none'});h.style.display=any?'':'none';});
+empty.style.display=shown?'none':'block';});})();
 </script>
 </body>
 </html>
